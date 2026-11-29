@@ -5,7 +5,7 @@ const examples = {
 
 int main(void) {
     int n;
-    printf("Enter a number: ");
+    printf("Ek number likho: ");
     scanf("%d", &n);
 
     if (n % 2 == 0) {
@@ -20,48 +20,48 @@ int main(void) {
         return 1
     return n * factorial(n - 1)
 
-number = int(input("Enter a number: "))
+number = int(input("Ek number likho: "))
 print(factorial(number))`
 };
 
 const commonRules = [
-  [/^}\s*else\s+if\b|^else\s+if\b|^elif\b/, "Checks another condition if earlier conditions were false."],
-  [/^(?:}\s*)?else\b/, "Runs this branch when the earlier conditions were false."],
-  [/^if\b.*%\s*2\s*==\s*0/, "Checks whether division by 2 leaves a remainder of zero. This is the even-number test."],
-  [/^if\b/, "Checks a condition before running this block."],
-  [/^while\b/, "Repeats this block while the condition is true."],
-  [/^for\b/, "Repeats this block for each iteration of the loop."],
-  [/^return\b/, "Ends the function and passes back the value shown, if any."],
-  [/^break\b/, "Exits the nearest loop or switch."],
-  [/^continue\b/, "Skips the rest of this iteration and moves to the next one."],
-  [/^[\w.]+\s*(?:\+=|-=|\*=|\/=)/, "Updates the variable using its current value."],
-  [/^[\w.]+\s*=(?!=)/, "Evaluates the expression on the right and stores the result in the name on the left."],
-  [/^\w+\s*\(/, "Calls a function with the arguments inside the parentheses."]
+  [/^}\s*else\s+if\b|^else\s+if\b|^elif\b/, "Pehli conditions false thin. Ab ye agli condition check karta hai."],
+  [/^(?:}\s*)?else\b/, "Agar pehle ki saari conditions false hain, toh ye block chalta hai."],
+  [/^if\b.*%\s*2\s*==\s*0/, "Number ko 2 se divide karne par remainder 0 aaya? Agar haan, toh number even hai aur ye block chalega."],
+  [/^if\b/, "Condition true hai toh andar ka code chalta hai."],
+  [/^while\b/, "Jab tak condition true hai, loop ka code baar-baar chalta hai."],
+  [/^for\b/, "Loop ke har round mein andar ka code chalta hai."],
+  [/^return\b/, "Function yahin khatam hota hai. Agar return ke baad koi value hai, toh woh caller ko milti hai."],
+  [/^break\b/, "Yahan se program sabse andar wale loop ya switch se bahar aa jaata hai."],
+  [/^continue\b/, "Is round ka baaki code skip hota hai aur loop agle round par jaata hai."],
+  [/^[\w.]+\s*(?:\+=|-=|\*=|\/=)/, "Variable ki abhi wali value par operation karke result usi variable mein rakhta hai."],
+  [/^[\w.]+\s*=(?!=)/, "Pehle right side ka result nikalta hai, phir use left side wale variable mein rakhta hai."],
+  [/^\w+\s*\(/, "Function ko call karta hai. Brackets ke andar likhi values uske arguments hain."]
 ];
 
 const languageRules = {
   c: [
-    [/^\/\/|^\/\*/, "Starts a comment for the reader."],
-    [/^#\s*include\b/, "Includes a header so this file can use the declarations from it."],
-    [/^#\s*define\b/, "Defines a preprocessor macro."],
-    [/^int\s+main\s*\(/, "Defines main, where a C program starts."],
-    [/^}\s*;?\s*(?:\/\/.*)?$/, "Closes a code block."],
-    [/^{/, "Opens a code block."],
-    [/^scanf\s*\(/, "Reads input using the format string and stores values at the addresses provided."],
-    [/^printf\s*\(/, "Prints text or formatted values to the terminal."],
-    [/^(?:int|long|char|float|double|void|size_t)\s+[*\s]*\w+\s*\([^;]*\)\s*\{?$/, "Starts a function definition. The first type tells you what it returns."],
-    [/^(?:int|long|char|float|double|size_t)\s+/, "Declares a typed variable, with an initial value if one is given."]
+    [/^\/\/|^\/\*/, "Ye programmer ke liye comment hai."],
+    [/^#\s*include\b/, "Header file include karta hai taaki usmein declare kiye gaye functions aur naam use kar sako."],
+    [/^#\s*define\b/, "Ye macro banata hai jise preprocessor compilation se pehle expand karta hai."],
+    [/^int\s+main\s*\(/, "C program yahan main function se chalna shuru karta hai."],
+    [/^}\s*;?\s*(?:\/\/.*)?$/, "Ye closing brace is block ko khatam karta hai."],
+    [/^{/, "Ye opening brace ek naya block shuru karta hai."],
+    [/^scanf\s*\(/, "Format string ke hisaab se input padhta hai. Jaise scanf mein &n dene par value n mein save hoti hai."],
+    [/^printf\s*\(/, "Terminal par diya gaya text ya formatted value dikhata hai."],
+    [/^(?:int|long|char|float|double|void|size_t)\s+[*\s]*\w+\s*\([^;]*\)\s*\{?$/, "Yahan function define ho raha hai. Shuru mein likha type uska return type hai."],
+    [/^(?:int|long|char|float|double|size_t)\s+/, "Variable ka type aur naam declare karta hai. Agar saath mein value di hai, toh woh uski shuruaati value hai."]
   ],
   python: [
-    [/^return\s+n\s*\*\s*factorial\(n\s*-\s*1\)/, "Calls factorial with n minus 1, then multiplies the result by n."],
-    [/^#/, "Adds a comment for the reader."],
-    [/^(?:from\s+.+\s+)?import\b/, "Imports reusable code from a module."],
-    [/^class\b/, "Defines a class for creating objects with shared behavior."],
-    [/^def\b/, "Defines a reusable function. The names in parentheses are its parameters."],
-    [/^return\s+1(?:\s*#.*)?$/, "Ends the function and sends back the value 1."],
-    [/^\w+\s*=\s*int\(input\(/, "Reads text from the user, converts it to an integer, and stores it."],
-    [/^\w+\s*=\s*input\(/, "Reads text from the user and stores it."],
-    [/^print\s*\(/, "Displays the result of evaluating the expression inside the parentheses."]
+    [/^return\s+n\s*\*\s*factorial\(n\s*-\s*1\)/, "Pehle factorial(n - 1) ka jawab leta hai, phir use n se multiply karke wapas bhejta hai."],
+    [/^#/, "Ye comment code padhne wale ke liye likha gaya hai."],
+    [/^(?:from\s+.+\s+)?import\b/, "Module se code laata hai taaki use is program mein use kar sako."],
+    [/^class\b/, "Class banata hai. Isse ek jaise attributes aur methods wale objects bana sakte ho."],
+    [/^def\b/, "Function define karta hai. Brackets ke andar diye naam uske parameters hain."],
+    [/^return\s+1(?:\s*#.*)?$/, "Function yahin rukta hai aur 1 wapas bhejta hai."],
+    [/^\w+\s*=\s*int\(input\(/, "User ka input text ke roop mein milta hai. int usse integer mein badalta hai aur result variable mein save hota hai."],
+    [/^\w+\s*=\s*input\(/, "User se text input lekar variable mein save karta hai."],
+    [/^print\s*\(/, "Brackets ke andar jo expression hai, uska result screen par dikhata hai."]
   ]
 };
 
@@ -71,7 +71,7 @@ function explain(code, language) {
     const line = source.trim();
     if (!line) return [];
     const match = rules.find(([pattern]) => pattern.test(line));
-    return [{ number: index + 1, source, explanation: match?.[1] ?? "No matching explanation. This line may depend on surrounding code.", matched: Boolean(match) }];
+    return [{ number: index + 1, source, explanation: match?.[1] ?? "Ye pattern pehchaan mein nahi aaya. Is line ko aas-paas ke code ke saath dekho.", matched: Boolean(match) }];
   });
 }
 
@@ -104,14 +104,14 @@ if (typeof document !== "undefined") {
   function render() {
     const entries = explain(code.value, language.value);
     if (!entries.length) {
-      status.textContent = "Paste some code or load an example first.";
+      status.textContent = "Pehle code paste karo ya example kholo.";
       code.focus();
       return;
     }
     const fragment = document.createDocumentFragment();
     const summary = document.createElement("p");
     summary.className = "summary";
-    summary.textContent = `Recognized ${entries.filter(entry => entry.matched).length} of ${entries.length} nonblank lines.`;
+    summary.textContent = `${entries.length} nonblank lines mein se ${entries.filter(entry => entry.matched).length} ka pattern mila.`;
     fragment.append(summary);
     for (const entry of entries) {
       const section = document.createElement("div");
@@ -129,7 +129,7 @@ if (typeof document !== "undefined") {
     result.scrollTop = 0;
     copyText = entries.map(entry => `Line ${entry.number}: ${entry.source}\n${entry.explanation}`).join("\n\n");
     copy.disabled = false;
-    status.textContent = "Explanation ready.";
+    status.textContent = "Har line ka matlab dekho.";
   }
 
   byId("example").addEventListener("click", () => {
@@ -149,12 +149,104 @@ if (typeof document !== "undefined") {
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(copyText);
-      status.textContent = "Copied to clipboard.";
+      status.textContent = "Explanation copy ho gaya.";
     } catch {
-      status.textContent = "Clipboard unavailable. You can select and copy the explanation.";
+      status.textContent = "Text select karke manually copy karo.";
     }
   });
   code.value = examples.c;
   syncNumbers();
   render();
+}
+
+// The worker keeps long-running snippets off the editor's UI thread.
+function outputWorker() {
+  self.onmessage = async ({data}) => {
+    let output = "";
+    function write(value) {
+      output += value;
+      if (output.length > 64000) throw Error("Output ki limit 64,000 characters hai.");
+    }
+    try {
+      const base = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+      if (data.language === "python") {
+        importScripts(base + "pyodide.js");
+        const py = await loadPyodide({indexURL: base});
+        const inputs = data.input === "" ? [] : data.input.split(/\r?\n/);
+        let index = 0;
+        py.setStdin({stdin: () => index < inputs.length ? inputs[index++] : undefined});
+        const decoder = new TextDecoder();
+        const writeBytes = bytes => {
+          write(decoder.decode(bytes, {stream: true}));
+          return bytes.length;
+        };
+        py.setStdout({write: writeBytes});
+        py.setStderr({write: writeBytes});
+        self.postMessage({ready: true});
+        await py.runPythonAsync(data.code);
+        py.runPython("import sys; sys.stdout.flush(); sys.stderr.flush()");
+        write(decoder.decode());
+      } else {
+        self.window = self;
+        importScripts("https://cdn.jsdelivr.net/gh/felixhao28/JSCPP@gh-pages/dist/JSCPP.es5.min.js");
+        self.postMessage({ready: true});
+        const source = data.code.replace(/^(\s*int\s+main\s*\()\s*void\s*\)/m, "$1)");
+        const exitCode = self.JSCPP.run(source, data.input, {stdio: {write}});
+        if (exitCode) throw Error("Program exit code " + exitCode);
+      }
+      self.postMessage({output});
+    } catch (error) {
+      self.postMessage({output: output.slice(0,64000), error: String(error.message || error)});
+    }
+  };
+}
+
+if (typeof document !== "undefined") {
+  const get = id => document.getElementById(id);
+  let worker, timer;
+  function finish(message) {
+    clearTimeout(timer);
+    if (worker) worker.terminate();
+    worker = null;
+    get("run").disabled = false;
+    get("stop").disabled = true;
+    get("runStatus").textContent = message;
+  }
+  get("stop").onclick = () => finish("Program rok diya.");
+  get("run").onclick = () => {
+    const code = get("code").value;
+    if (!code.trim()) return finish("Pehle code likho.");
+    get("stdout").textContent = "";
+    get("run").disabled = true;
+    get("stop").disabled = false;
+    get("runStatus").textContent = "Runner load ho raha hai… Internet chahiye.";
+    const url = URL.createObjectURL(new Blob(["(" + outputWorker.toString() + ")()"], {type:"text/javascript"}));
+    try {
+      worker = new Worker(url);
+      worker.onmessage = ({data}) => {
+        if (data.ready) {
+          clearTimeout(timer);
+          timer = setTimeout(() => finish("10 seconds ho gaye. Loop aur input check karo."), 10000);
+          get("runStatus").textContent = "Program chal raha hai…";
+          return;
+        }
+        get("stdout").textContent = [data.output, data.error].filter(Boolean).join("\n") || "(Program ne kuch print nahi kiya.)";
+        finish(data.error ? "Run poora nahi hua. Message neeche dekho." : "Run poora hua.");
+      };
+      worker.onerror = e => finish(e.message || "Runner load nahi hua. Internet check karo.");
+      timer = setTimeout(() => finish("Runner load nahi hua. Internet check karke dobara try karo."), 90000);
+      worker.postMessage({code, language:get("language").value, input:get("stdin").value});
+    } catch (error) {
+      finish(String(error.message || error));
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  function resetOutput() {
+    finish("");
+    get("stdout").textContent = "Code run karo. Output yahan dikhega.";
+  }
+  for (const [id, event] of [["code","input"],["stdin","input"],["language","change"],["example","click"],["clear","click"]]) {
+    get(id).addEventListener(event, resetOutput);
+  }
 }

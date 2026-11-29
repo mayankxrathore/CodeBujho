@@ -1,30 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi-Latn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Understand C and Python snippets one line at a time.">
-<title>CodeLens · Code Explainer</title>
+<meta name="description" content="C aur Python code ka matlab Hinglish mein samjho.">
+<title>CodeBujho · Hinglish Code Explainer</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
 <body>
-<header><div class="brand"><span aria-hidden="true">&lt;/&gt;</span> CodeLens</div><small>A project by Mayank Rathore</small></header>
+<header><div class="brand"><span aria-hidden="true">&lt;/&gt;</span> CodeBujho</div><small>Mayank Rathore ka project</small></header>
 <main>
-<section class="intro"><h1>Understand your code.</h1><p>Paste a C or Python snippet to see what its lines do.</p></section>
+<section class="intro"><h1>Code chal gaya. Ab samjho kaise.</h1><p>C ya Python ka code paste karo. Har line ka matlab Hinglish mein dekho.</p></section>
 <div class="workspace">
 <section class="panel">
-<h2><label for="code">Your code</label></h2>
-<div class="toolbar"><select id="language" aria-label="Programming language"><option value="c">C</option><option value="python">Python</option></select><button id="example">Load example</button><button id="clear">Clear</button></div>
-<div class="editor"><pre id="numbers" aria-hidden="true">1</pre><textarea id="code" maxlength="12000" spellcheck="false" placeholder="Paste your code here…"></textarea></div>
-<div class="actions"><button id="explain" class="primary">Explain code <span aria-hidden="true">↗</span></button><span id="status" role="status"></span></div>
+<h2><label for="code">Tumhara code</label></h2>
+<div class="toolbar"><select id="language" aria-label="Code ki language"><option value="c">C</option><option value="python">Python</option></select><button id="example">Example kholo</button><button id="clear">Saaf karo</button></div>
+<div class="editor"><pre id="numbers" aria-hidden="true">1</pre><textarea id="code" maxlength="12000" spellcheck="false" placeholder="Yahan code paste karo…"></textarea></div>
+<div class="actions"><button id="explain" class="primary">Code samjhao <span aria-hidden="true">↗</span></button><span id="status" role="status"></span></div>
 </section>
 <section class="panel">
-<div class="result-title"><h2>Explanation</h2><button id="copy" disabled>Copy</button></div>
-<div id="result"><div class="empty"><span aria-hidden="true">{ }</span><p>Your line-by-line breakdown will appear here.</p></div></div>
+<div class="result-title"><h2>Har line ka matlab</h2><button id="copy" disabled>Copy karo</button></div>
+<div id="result"><div class="empty"><span aria-hidden="true">{ }</span><p>Code samjhao dabao. Har line ka matlab yahan dikhega.</p></div></div>
 </section>
 </div>
-<footer>Runs in your browser · Pattern-based explanations</footer>
+<section class="panel runner">
+<h2>Program ka output</h2>
+<label for="stdin">Program ko kya input dena hai?</label>
+<textarea id="stdin" rows="2" maxlength="12000" placeholder="Har input alag line par likho">5</textarea>
+<div class="actions"><button class="primary" id="run">▶ Output dekho</button><button id="stop" disabled>Roko</button><span id="runStatus" role="status"></span></div>
+<pre id="stdout" tabindex="0" aria-label="Program output">Code run karo. Output yahan dikhega.</pre>
+</section>
+<footer>Browser mein chalta hai · Code ke patterns se samjhata hai</footer>
 </main>
 </body>
 </html>
