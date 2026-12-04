@@ -6,7 +6,7 @@
 <meta name="description" content="Get Hinglish explanations for C, C++, Java, Python, and HTML.">
 <title>CodeBujho · Hinglish Coding Playground</title>
 <link rel="stylesheet" href="style.css?v=4">
-<script defer src="app.js?v=6"></script>
+<script defer src="app.js?v=7"></script>
 </head>
 <body>
 <header class="topbar">
@@ -28,9 +28,10 @@
         <div class="toolbar">
           <select id="language" aria-label="Programming language"><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="python">Python</option><option value="html">HTML</option></select>
           <button id="example">Load example</button>
-          <button id="clear" class="quiet">Clear</button>
+          <button id="clear" class="secondary">Write your own code</button>
         </div>
-        <div class="editor"><pre id="numbers" aria-hidden="true">1</pre><textarea id="code" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste your code here…"></textarea></div>
+        <p id="editor-hint" class="input-mode">Edit the code below, or select <strong>Write your own code</strong> to clear the editor and start fresh.</p>
+        <div class="editor"><pre id="numbers" aria-hidden="true">1</pre><textarea id="code" aria-describedby="editor-hint" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type or paste your code here…"></textarea></div>
         <div class="actions"><button id="explain" class="secondary">Explain code</button><span id="status" class="status" role="status"></span></div>
       </div>
     </section>

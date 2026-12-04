@@ -294,6 +294,7 @@ if (typeof document !== "undefined") {
   byId("clear").addEventListener("click", () => {
     drafts.delete(language.value);
     showCode("");
+    status.textContent = "Editor cleared. Type or paste your code.";
     code.focus();
   });
   byId("explain").addEventListener("click", () => {
