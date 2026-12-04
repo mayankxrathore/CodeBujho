@@ -75,7 +75,48 @@ function explain(code, language) {
   });
 }
 
-if (typeof module !== "undefined") module.exports = { explain, examples };
+// Build a finite sample for common literal scanf formats without editing the program.
+function sampleCInput(code, first = 12) {
+  const sourceTokens = /\bscanf\s*\(\s*"((?:\\[\s\S]|[^"\\])*)"|\b(getchar)\s*\(|\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'/g;
+  const numbers = [first, 8, 3, 5];
+  const samples = [];
+  let index = 0;
+  for (const match of code.matchAll(sourceTokens)) {
+    if (samples.length >= 48) break;
+    if (match[2]) {
+      samples.push("A");
+      continue;
+    }
+    if (match[1] === undefined) continue;
+    const tokens = match[1].match(/%%|%\*?\d*(?:hh|ll|[hlLjzt])?[diuoxXfFeEgGaAcspn]|\\[nrt]|[^%\\]+|./g) || [];
+    let line = "", previous = false, count = 0;
+    for (const token of tokens) {
+      if (count >= 16) break;
+      if (token === "%n") continue;
+      if (token.startsWith("%") && token !== "%%" && token.length > 1) {
+        const type = token.at(-1);
+        if (type === "n") continue;
+        const length = Math.max(1, Math.min(12, Number(token.match(/^%\*?(\d+)/)?.[1] || 1)));
+        const number = numbers[index++ % numbers.length];
+        if (previous && type !== "c") line += " ";
+        if (type === "s") line += "hello".slice(0, length === 1 && !/^%\*?\d/.test(token) ? 5 : length);
+        else if (type === "c") line += "A".repeat(length);
+        else if (/[aefg]/i.test(type)) line += "2.5";
+        else if (/[oxp]/i.test(type)) line += "7";
+        else line += String(number).slice(0, length === 1 && !/^%\*?\d/.test(token) ? undefined : length);
+        previous = true;
+        count++;
+      } else {
+        line += token === "%%" ? "%" : /^\\[nrt]$/.test(token) ? " " : token;
+        previous = false;
+      }
+    }
+    if (count) samples.push(line.trimStart());
+  }
+  return samples.join("\n");
+}
+
+if (typeof module !== "undefined") module.exports = { explain, examples, sampleCInput };
 
 if (typeof document !== "undefined") {
   const byId = id => document.getElementById(id);
@@ -135,7 +176,6 @@ if (typeof document !== "undefined") {
 
   byId("example").addEventListener("click", () => {
     code.value = examples[language.value];
-    byId("stdin").value = "5";
     syncNumbers();
     render();
   });
@@ -170,6 +210,7 @@ if (typeof document !== "undefined") {
 function outputWorker() {
   self.onmessage = async ({data}) => {
     let output = "";
+    const samplesUsed = [];
     function write(value) {
       output += value;
       if (output.length > 64000) throw Error("Output is limited to 64,000 characters.");
@@ -181,7 +222,14 @@ function outputWorker() {
         const py = await loadPyodide({indexURL: base});
         const inputs = data.input === "" ? [] : data.input.split(/\r?\n/);
         let index = 0;
-        py.setStdin({stdin: () => index < inputs.length ? inputs[index++] : undefined});
+        const sampleValues = ["5", "8", "3", "12"];
+        py.setStdin({stdin: () => {
+          if (!data.autoInput) return index < inputs.length ? inputs[index++] : undefined;
+          if (index >= 64) return undefined;
+          const value = sampleValues[index++ % sampleValues.length];
+          samplesUsed.push(value);
+          return value;
+        }});
         const decoder = new TextDecoder();
         const writeBytes = bytes => {
           write(decoder.decode(bytes, {stream: true}));
@@ -218,9 +266,9 @@ function outputWorker() {
         if (!result || result.err) throw Error(result?.msg || "The C runner did not return a result.");
         if (result.data) throw Error("Program exit code " + result.data);
       }
-      self.postMessage({output});
+      self.postMessage({output, samplesUsed});
     } catch (error) {
-      self.postMessage({output: output.slice(0,64000), error: String(error.message || error)});
+      self.postMessage({output: output.slice(0,64000), samplesUsed, error: String(error.message || error)});
     }
   };
 }
@@ -228,6 +276,12 @@ function outputWorker() {
 if (typeof document !== "undefined") {
   const get = id => document.getElementById(id);
   let worker, timer;
+  function showSamples(values) {
+    const summary = get("sample-used");
+    const compact = values.length > 8 ? values.slice(0, 8).join(", ") + " (+" + (values.length - 8) + " more)" : values.join(", ");
+    summary.hidden = values.length === 0;
+    summary.textContent = values.length ? "Sample input: " + compact : "";
+  }
   function finish(message) {
     clearTimeout(timer);
     if (worker) worker.terminate();
@@ -240,6 +294,12 @@ if (typeof document !== "undefined") {
   get("run").onclick = () => {
     const code = get("code").value;
     if (!code.trim()) return finish("Enter some code first.");
+    const language = get("language").value;
+    const autoInput = !get("custom-input").checked;
+    const input = autoInput
+      ? (language === "c" ? sampleCInput(code, code.trim() === examples.c.trim() ? 5 : 12) : "")
+      : get("stdin").value;
+    showSamples(autoInput && input ? input.split(/\r?\n/) : []);
     get("stdout").textContent = "";
     get("run").disabled = true;
     get("stop").disabled = false;
@@ -254,12 +314,13 @@ if (typeof document !== "undefined") {
           get("runStatus").textContent = "Running…";
           return;
         }
+        if (autoInput && language === "python") showSamples(data.samplesUsed || []);
         get("stdout").textContent = [data.output, data.error].filter(Boolean).join("\n") || "(No output.)";
         finish(data.error ? "Run failed. See the message below." : "Run completed.");
       };
       worker.onerror = e => finish(e.message || "Could not load the runner. Check your connection.");
       timer = setTimeout(() => finish("Could not load the runner. Check your connection and try again."), 90000);
-      worker.postMessage({code, language:get("language").value, input:get("stdin").value});
+      worker.postMessage({code, language, input, autoInput});
     } catch (error) {
       finish(String(error.message || error));
     } finally {
@@ -268,8 +329,17 @@ if (typeof document !== "undefined") {
   };
   function resetOutput() {
     finish("");
+    showSamples([]);
     get("stdout").textContent = "Run your code to see the output here.";
   }
+  get("custom-input").addEventListener("change", () => {
+    const custom = get("custom-input").checked;
+    get("custom-input-field").hidden = !custom;
+    get("input-mode").textContent = custom
+      ? "Enter your own values below."
+      : "Sample inputs are automatic. Just run your code.";
+    resetOutput();
+  });
   for (const [id, event] of [["code","input"],["stdin","input"],["language","change"],["example","click"],["clear","click"]]) {
     get(id).addEventListener(event, resetOutput);
   }

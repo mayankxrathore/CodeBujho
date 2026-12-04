@@ -59,3 +59,10 @@ textarea,#numbers{margin:0;padding:.7rem .8rem}
 footer{padding:1.1rem 0 1.8rem;line-height:1.5}
 @media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"editor" "runner" "explanation"}.shell{width:calc(100% - 28px)}.editor{height:245px}#result{max-height:none}#code,#stdin{font-size:16px}#numbers{font-size:16px}}
 @media(max-width:350px){.panel-body,.panel-head{padding:.65rem}.topbar-inner{min-height:56px}.credit{font-size:.72rem}}
+
+[hidden]{display:none!important}
+.input-mode{margin:0 0 .45rem;color:var(--muted);font-size:.85rem}
+.input-toggle{display:flex;align-items:center;gap:.55rem;width:max-content;max-width:100%;min-height:40px;color:var(--ink);font-size:.85rem;cursor:pointer}
+.input-toggle input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--blue)}
+#custom-input-field{margin-top:.45rem}
+.sample-used{margin:.65rem 0 0;padding:.4rem .55rem;border-radius:.45rem;background:var(--blue-soft);color:var(--blue-dark);font-size:.82rem;overflow-wrap:anywhere}
