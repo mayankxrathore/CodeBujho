@@ -5,7 +5,7 @@ const examples = {
 
 int main(void) {
     int n;
-    printf("Ek number likho: ");
+    printf("Enter a number: ");
     scanf("%d", &n);
 
     if (n % 2 == 0) {
@@ -20,7 +20,7 @@ int main(void) {
         return 1
     return n * factorial(n - 1)
 
-number = int(input("Ek number likho: "))
+number = int(input("Enter a number: "))
 print(factorial(number))`
 };
 
@@ -104,14 +104,14 @@ if (typeof document !== "undefined") {
   function render() {
     const entries = explain(code.value, language.value);
     if (!entries.length) {
-      status.textContent = "Pehle code paste karo ya example kholo.";
+      status.textContent = "Paste code or load an example first.";
       code.focus();
       return;
     }
     const fragment = document.createDocumentFragment();
     const summary = document.createElement("p");
     summary.className = "summary";
-    summary.textContent = `${entries.length} nonblank lines mein se ${entries.filter(entry => entry.matched).length} ka pattern mila.`;
+    summary.textContent = `Recognized ${entries.filter(entry => entry.matched).length} of ${entries.length} non-empty lines.`;
     fragment.append(summary);
     for (const entry of entries) {
       const section = document.createElement("div");
@@ -121,6 +121,7 @@ if (typeof document !== "undefined") {
       const snippet = document.createElement("code");
       snippet.textContent = entry.source;
       const detail = document.createElement("p");
+      detail.lang = "hi-Latn";
       detail.textContent = entry.explanation;
       section.append(label, snippet, detail);
       fragment.append(section);
@@ -129,11 +130,12 @@ if (typeof document !== "undefined") {
     result.scrollTop = 0;
     copyText = entries.map(entry => `Line ${entry.number}: ${entry.source}\n${entry.explanation}`).join("\n\n");
     copy.disabled = false;
-    status.textContent = "Har line ka matlab dekho.";
+    status.textContent = "Explanation ready.";
   }
 
   byId("example").addEventListener("click", () => {
     code.value = examples[language.value];
+    byId("stdin").value = "5";
     syncNumbers();
     render();
   });
@@ -142,16 +144,21 @@ if (typeof document !== "undefined") {
     resetResult();
     code.focus();
   });
-  byId("explain").addEventListener("click", render);
+  byId("explain").addEventListener("click", () => {
+    render();
+    if (code.value.trim() && window.matchMedia("(max-width: 760px)").matches) {
+      byId("explanation-title").focus();
+    }
+  });
   code.addEventListener("input", resetResult);
   code.addEventListener("scroll", () => { numbers.scrollTop = code.scrollTop; });
   language.addEventListener("change", resetResult);
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(copyText);
-      status.textContent = "Explanation copy ho gaya.";
+      status.textContent = "Explanation copied.";
     } catch {
-      status.textContent = "Text select karke manually copy karo.";
+      status.textContent = "Select and copy the text manually.";
     }
   });
   code.value = examples.c;
@@ -165,7 +172,7 @@ function outputWorker() {
     let output = "";
     function write(value) {
       output += value;
-      if (output.length > 64000) throw Error("Output ki limit 64,000 characters hai.");
+      if (output.length > 64000) throw Error("Output is limited to 64,000 characters.");
     }
     try {
       const base = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
@@ -187,12 +194,29 @@ function outputWorker() {
         py.runPython("import sys; sys.stdout.flush(); sys.stderr.flush()");
         write(decoder.decode());
       } else {
-        self.window = self;
+        // JSCPP exposes a message handler, not window.JSCPP, inside a worker.
+        const appHandler = self.onmessage;
+        const send = self.postMessage;
         importScripts("https://cdn.jsdelivr.net/gh/felixhao28/JSCPP@gh-pages/dist/JSCPP.es5.min.js");
+        const run = self.onmessage;
+        self.onmessage = appHandler;
+        if (typeof run !== "function" || run === appHandler) {
+          throw Error("Could not load the C runner. Check your connection and try again.");
+        }
         self.postMessage({ready: true});
         const source = data.code.replace(/^(\s*int\s+main\s*\()\s*void\s*\)/m, "$1)");
-        const exitCode = self.JSCPP.run(source, data.input, {stdio: {write}});
-        if (exitCode) throw Error("Program exit code " + exitCode);
+        let result;
+        self.postMessage = message => {
+          if (message.type === "stdio.write") write(message.data);
+          if (message.id === "codebujho-run") result = message;
+        };
+        try {
+          run.call(self, {data: ["codebujho-run", "run", source, data.input, {}]});
+        } finally {
+          self.postMessage = send;
+        }
+        if (!result || result.err) throw Error(result?.msg || "The C runner did not return a result.");
+        if (result.data) throw Error("Program exit code " + result.data);
       }
       self.postMessage({output});
     } catch (error) {
@@ -212,29 +236,29 @@ if (typeof document !== "undefined") {
     get("stop").disabled = true;
     get("runStatus").textContent = message;
   }
-  get("stop").onclick = () => finish("Program rok diya.");
+  get("stop").onclick = () => finish("Program stopped.");
   get("run").onclick = () => {
     const code = get("code").value;
-    if (!code.trim()) return finish("Pehle code likho.");
+    if (!code.trim()) return finish("Enter some code first.");
     get("stdout").textContent = "";
     get("run").disabled = true;
     get("stop").disabled = false;
-    get("runStatus").textContent = "Runner load ho raha hai… Internet chahiye.";
+    get("runStatus").textContent = "Loading the runner…";
     const url = URL.createObjectURL(new Blob(["(" + outputWorker.toString() + ")()"], {type:"text/javascript"}));
     try {
       worker = new Worker(url);
       worker.onmessage = ({data}) => {
         if (data.ready) {
           clearTimeout(timer);
-          timer = setTimeout(() => finish("10 seconds ho gaye. Loop aur input check karo."), 10000);
-          get("runStatus").textContent = "Program chal raha hai…";
+          timer = setTimeout(() => finish("Time limit reached. Check your loops and input."), 10000);
+          get("runStatus").textContent = "Running…";
           return;
         }
-        get("stdout").textContent = [data.output, data.error].filter(Boolean).join("\n") || "(Program ne kuch print nahi kiya.)";
-        finish(data.error ? "Run poora nahi hua. Message neeche dekho." : "Run poora hua.");
+        get("stdout").textContent = [data.output, data.error].filter(Boolean).join("\n") || "(No output.)";
+        finish(data.error ? "Run failed. See the message below." : "Run completed.");
       };
-      worker.onerror = e => finish(e.message || "Runner load nahi hua. Internet check karo.");
-      timer = setTimeout(() => finish("Runner load nahi hua. Internet check karke dobara try karo."), 90000);
+      worker.onerror = e => finish(e.message || "Could not load the runner. Check your connection.");
+      timer = setTimeout(() => finish("Could not load the runner. Check your connection and try again."), 90000);
       worker.postMessage({code, language:get("language").value, input:get("stdin").value});
     } catch (error) {
       finish(String(error.message || error));
@@ -244,7 +268,7 @@ if (typeof document !== "undefined") {
   };
   function resetOutput() {
     finish("");
-    get("stdout").textContent = "Code run karo. Output yahan dikhega.";
+    get("stdout").textContent = "Run your code to see the output here.";
   }
   for (const [id, event] of [["code","input"],["stdin","input"],["language","change"],["example","click"],["clear","click"]]) {
     get(id).addEventListener(event, resetOutput);

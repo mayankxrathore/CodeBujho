@@ -1,37 +1,55 @@
 <!doctype html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="C aur Python code ka matlab Hinglish mein samjho.">
-<title>CodeBujho · Hinglish Code Explainer</title>
+<meta name="description" content="Run C and Python examples and get line-by-line explanations in Hinglish.">
+<title>CodeBujho · Hinglish Coding Playground</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
 <body>
-<header><div class="brand"><span aria-hidden="true">&lt;/&gt;</span> CodeBujho</div><small>Mayank Rathore ka project</small></header>
-<main>
-<section class="intro"><h1>Code chal gaya. Ab samjho kaise.</h1><p>C ya Python ka code paste karo. Har line ka matlab Hinglish mein dekho.</p></section>
-<div class="workspace">
-<section class="panel">
-<h2><label for="code">Tumhara code</label></h2>
-<div class="toolbar"><select id="language" aria-label="Code ki language"><option value="c">C</option><option value="python">Python</option></select><button id="example">Example kholo</button><button id="clear">Saaf karo</button></div>
-<div class="editor"><pre id="numbers" aria-hidden="true">1</pre><textarea id="code" maxlength="12000" spellcheck="false" placeholder="Yahan code paste karo…"></textarea></div>
-<div class="actions"><button id="explain" class="primary">Code samjhao <span aria-hidden="true">↗</span></button><span id="status" role="status"></span></div>
-</section>
-<section class="panel">
-<div class="result-title"><h2>Har line ka matlab</h2><button id="copy" disabled>Copy karo</button></div>
-<div id="result"><div class="empty"><span aria-hidden="true">{ }</span><p>Code samjhao dabao. Har line ka matlab yahan dikhega.</p></div></div>
-</section>
-</div>
-<section class="panel runner">
-<h2>Program ka output</h2>
-<label for="stdin">Program ko kya input dena hai?</label>
-<textarea id="stdin" rows="2" maxlength="12000" placeholder="Har input alag line par likho">5</textarea>
-<div class="actions"><button class="primary" id="run">▶ Output dekho</button><button id="stop" disabled>Roko</button><span id="runStatus" role="status"></span></div>
-<pre id="stdout" tabindex="0" aria-label="Program output">Code run karo. Output yahan dikhega.</pre>
-</section>
-<footer>Browser mein chalta hai · Code ke patterns se samjhata hai</footer>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>CodeBujho<span class="brand-dot">.</span></div>
+    <span class="credit">By Mayank Rathore</span>
+  </div>
+</header>
+<main class="shell">
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">C &amp; PYTHON PLAYGROUND</p>
+    <h1 id="page-title">Write code.<br><span>See how it works.</span></h1>
+    <p class="intro-copy">Run C or Python and get a line-by-line explanation in Hinglish.</p>
+  </section>
+  <div class="workspace">
+    <section class="panel code-panel" aria-labelledby="editor-title">
+      <div class="panel-head"><span class="step" aria-hidden="true">01</span><h2 id="editor-title"><label for="code">Code editor</label></h2></div>
+      <div class="panel-body">
+        <div class="toolbar">
+          <select id="language" aria-label="Programming language"><option value="c">C</option><option value="python">Python</option></select>
+          <button id="example">Load example</button>
+          <button id="clear" class="quiet">Clear</button>
+        </div>
+        <div class="editor"><pre id="numbers" aria-hidden="true">1</pre><textarea id="code" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste your code here…"></textarea></div>
+        <div class="actions"><button id="explain" class="secondary">Explain code</button><span id="status" class="status" role="status"></span></div>
+      </div>
+    </section>
+    <section class="panel runner" aria-labelledby="runner-title">
+      <div class="panel-head"><span class="step" aria-hidden="true">02</span><h2 id="runner-title">Program output</h2></div>
+      <div class="panel-body">
+        <label class="input-label" for="stdin">Program input</label>
+        <textarea id="stdin" rows="2" maxlength="12000" placeholder="Enter each input on a new line">5</textarea>
+        <div class="actions"><button class="primary" id="run"><span aria-hidden="true">▶</span> Run code</button><button id="stop" class="quiet" disabled>Stop</button></div>
+        <p id="runStatus" class="status runner-status" role="status"></p>
+        <pre id="stdout" tabindex="0" aria-label="Program output" aria-live="polite">Run your code to see the output here.</pre>
+      </div>
+    </section>
+    <section class="panel explanation" aria-labelledby="explanation-title">
+      <div class="panel-head"><span class="step" aria-hidden="true">03</span><h2 id="explanation-title" tabindex="-1">Line-by-line explanation</h2><button id="copy" disabled>Copy</button></div>
+      <div id="result" class="panel-body"><div class="empty"><span aria-hidden="true">{ }</span><p>Select Explain code to see the explanation here.</p></div></div>
+    </section>
+  </div>
+  <footer>Explanations work offline. Running code requires an internet connection.</footer>
 </main>
 </body>
 </html>

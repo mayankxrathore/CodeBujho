@@ -1,23 +1,23 @@
 # CodeBujho
 
-Code chal gaya. Ab samjho kaise. C ya Python ka snippet paste karo aur har line ka matlab Hinglish mein dekho.
+A small browser playground for learning C and Python. The interface is in English; line-by-line code explanations are in Hinglish.
 
-## Kaise chalayein
+## Use it
 
-1. ZIP extract karo aur index.html browser mein kholo.
-2. C ya Python chuno. Apna code paste karo ya **Example kholo** dabao.
-3. **Code samjhao** dabao. **Copy karo** se explanation apne notes mein le ja sakte ho.
+1. Choose C or Python, then paste your code or select **Load example**.
+2. Select **Explain code** to see what each line does. **Copy** copies the explanation.
+3. Enter the program input and select **Run code**. For Python, put each input on a separate line. Select **Stop** to cancel a run.
 
-## GitHub Pages
+Try the C example with `5` for `Odd` or `8` for `Even`. The Python factorial example returns `120` for `5`.
 
-Chaaron files repository ke root mein upload karo. Settings → Pages mein main branch aur / (root) choose karke save karo.
+The explanations work offline. Running code requires an internet connection to load Pyodide or JSCPP. The C runner supports a subset of standard C, and Python packages are not installed automatically.
 
-Ye tool browser mein offline chalta hai. Common patterns pehchaanta hai. Complex ya multiline statements ki explanation adhuri ho sakti hai.
+## Run locally
 
-Mayank Rathore ka project.
+From the repository root, run `python -m http.server 8000`, then open `http://localhost:8000`. On Windows, use `py -m http.server 8000` if needed.
 
-## Program ka output
+## Deploy
 
-Input box mein values do aur **Output dekho** dabao. Even/odd example mein 5 dene par Odd aur 8 dene par Even milna chahiye. Python factorial example mein 5 ka result 120 hai. Python ke liye har input alag line par do.
+GitHub Pages can serve the project directly from the root of the default branch. No build step is required.
 
-Explanations offline chalte hain. Output runner ko internet chahiye. Python ke liye Pyodide aur basic C ke liye JSCPP browser mein load hote hain. JSCPP sirf kuch C features aur headers support karta hai. Python mein extra packages automatically install nahi hote. Roko se chal raha program band kar sakte ho.
+Created by Mayank Rathore.
