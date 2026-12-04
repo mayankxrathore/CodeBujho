@@ -1,13 +1,13 @@
 # CodeBujho
 
-A small browser-based explainer for learning C and Python. The interface is in English; line-by-line code explanations are in Hinglish.
+A small browser-based explainer for learning C, C++, Java, Python, and HTML. The interface is in English; line-by-line code explanations are in Hinglish.
 
 ## Use it
 
-1. Choose C or Python, then paste your code or select **Load example**.
+1. Choose a language, then paste your code or select **Load example**. All five languages include a starter example.
 2. Select **Explain code** to see what each line does. **Copy** copies the explanation.
 
-The explanations use built-in patterns and work offline. Code execution is temporarily hidden in the live demo; the runner is still in the repository.
+The explanations use built-in patterns and work offline. The live demo explains code without executing it or previewing HTML. The earlier C and Python runner is still in the repository.
 
 ## Run locally
 

@@ -21,7 +21,10 @@ int main(void) {
     return n * factorial(n - 1)
 
 number = int(input("Enter a number: "))
-print(factorial(number))`
+print(factorial(number))`,
+  java: "public class Main {\n    public static void main(String[] args) {\n        int[] marks = {72, 85, 90};\n        int total = 0;\n\n        for (int mark : marks) {\n            total += mark;\n        }\n\n        System.out.println(\"Total: \" + total);\n    }\n}",
+  html: "<!doctype html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <title>My first page</title>\n</head>\n<body>\n    <h1>Campus Coding Club</h1>\n    <p>We learn by building small projects.</p>\n    <a href=\"https://example.com\">Visit our website</a>\n</body>\n</html>",
+  cpp: "#include <iostream>\n\nint main() {\n    int number;\n    std::cin >> number;\n\n    if (number % 2 == 0) {\n        std::cout << \"Even\" << '\\n';\n    } else {\n        std::cout << \"Odd\" << '\\n';\n    }\n    return 0;\n}"
 };
 
 const commonRules = [
@@ -62,16 +65,117 @@ const languageRules = {
     [/^\w+\s*=\s*int\(input\(/, "User ka input text ke roop mein milta hai. int usse integer mein badalta hai aur result variable mein save hota hai."],
     [/^\w+\s*=\s*input\(/, "User se text input lekar variable mein save karta hai."],
     [/^print\s*\(/, "Brackets ke andar jo expression hai, uska result screen par dikhata hai."]
+  ],
+  java: [
+    [/^\/[/*]/, "Ye programmer ke liye comment hai."],
+    [/^package\s+[\w.]+/, "Ye file jis package ka hissa hai, uska naam batata hai."],
+    [/^import\s+/, "Doosre package ki class ya member ko is file mein use karne deta hai."],
+    [/^(?:(?:public|private|protected|abstract|final|static)\s+)*(?:class|interface|enum)\s+/, "Yahan type define hota hai. Class mein data aur methods rakhe ja sakte hain."],
+    [/^(?:(?:public|protected|private|final)\s+)*static\s+void\s+main\s*\(/, "Java program yahan se start hota hai. String[] args command-line arguments rakhta hai."],
+    [/^System\.out\.println\s*\(/, "Console par value print karta hai, phir cursor agli line pe jaata hai."],
+    [/^System\.out\.printf\s*\(/, "Format string ke hisaab se values console par print karta hai."],
+    [/^System\.out\.print\s*\(/, "Console par value print karta hai, bina automatically agli line pe jaaye."],
+    [/^(?:Scanner\s+\w+\s*=\s*)?new\s+Scanner\s*\(\s*System\.in\s*\)/, "Scanner banata hai jo standard input se values padh sakta hai."],
+    [/\b\w+\.next(?:Int|Long|Double|Float|Boolean|Line)?\s*\(/, "Scanner input padhta hai. Method decide karta hai ki number, word ya poori line chahiye."],
+    [/^for\s*\([^;]*:[^;]*\)/, "Enhanced for loop hai. Array ya collection ki har value ko ek-ek karke leta hai."],
+    [/^(?:(?:public|private|protected|static|final|abstract|synchronized)\s+)*[\w<>\[\],.?]+\s+\w+\s*\([^;]*\)\s*(?:throws\s+[\w., ]+)?\s*\{?\s*$/, "Yahan method define hota hai. Brackets mein parameters aur naam se pehle return type hota hai."],
+    [/^(?:final\s+)?(?:byte|short|int|long|float|double|boolean|char|String)\s*\[\s*\]\s+\w+/, "Array declare karta hai, jismein ek hi type ki multiple values hoti hain."],
+    [/^(?:(?:public|private|protected|static|final)\s+)*(?:byte|short|int|long|float|double|boolean|char|String|var)\s+\w+\b/, "Variable declare karta hai. Agar saath mein value hai, toh woh starting value hai."],
+    [/^try\b/, "Is block ke andar exception aa sakta hai, jise catch handle kar sakta hai."],
+    [/^}?\s*catch\s*\(/, "Matching exception aane par ye block chalta hai."],
+    [/^{\s*$/, "Ye brace ek naya block shuru karta hai."],
+    [/^}\s*;?$/, "Ye brace current block ko band karta hai."]
+  ],
+  cpp: [
+    [/^\/[/*]/, "Ye programmer ke liye comment hai."],
+    [/^#\s*include\b/, "Header include karta hai, taaki uske declared functions aur types use kar sako."],
+    [/^#\s*define\b/, "Preprocessor macro banata hai."],
+    [/^using\s+namespace\s+std\s*;/, "Standard library ke names bina std:: prefix ke likh sakte ho."],
+    [/^using\s+(?:std::|\w+\s*=)/, "Kisi existing name ko scope mein laata hai ya type ko ek naya naam deta hai."],
+    [/^int\s+main\s*\(/, "C++ program yahan main function se start hota hai."],
+    [/^(?:std::)?cout\s*<</, "Left-shift jaisa dikhne wala << yahan values ko output stream mein bhejta hai."],
+    [/^(?:std::)?cin\s*>>/, ">> standard input se value padhta hai aur diye gaye variable mein daalta hai."],
+    [/^(?:std::)?(?:vector|array|map|set|pair)\s*</, "Standard library ka container declare karta hai. Angle brackets mein uske elements ka type diya hai."],
+    [/^(?:class|struct)\s+\w+/, "Class ya struct define karta hai, jismein data members aur methods ho sakte hain."],
+    [/^(?:public|private|protected)\s*:/, "Aage aane wale class members ka access level set karta hai."],
+    [/^for\s*\([^;]*:[^;]*\)/, "Range-based for loop hai. Collection ki har value ko ek-ek karke leta hai."],
+    [/^(?:const\s+)?(?:unsigned\s+)?(?:int|long|short|float|double|bool|char|auto|void|(?:std::)?string)\s+[*&\s]*\w+\s*\([^;]*\)\s*\{?\s*$/, "Function define karta hai. Naam se pehle return type aur brackets mein parameters hote hain."],
+    [/^(?:const\s+)?(?:unsigned\s+)?(?:int|long|short|float|double|bool|char|auto|(?:std::)?string)\s+[*&\s]*\w+\b/, "Variable declare karta hai. Agar saath mein value hai, toh woh starting value hai."],
+    [/^{\s*$/, "Ye brace ek naya block shuru karta hai."],
+    [/^}\s*;?$/, "Ye brace current block ko band karta hai."]
   ]
 };
 
+const htmlTags = {
+  html: "Poore HTML document ka root element hai.",
+  head: "Page ki metadata rakhta hai, jaise title aur stylesheet links.",
+  body: "Page par dikhne wala content iske andar aata hai.",
+  meta: "Browser ko page ke baare mein info deta hai, jaise character encoding ya viewport.",
+  title: "Browser tab ka title set karta hai.",
+  link: "Page ko external resource se jodta hai, jaise CSS stylesheet.",
+  script: "JavaScript include karne ka tag hai. CodeBujho ise execute nahi karta.",
+  style: "Page ke liye CSS rules isi document mein likhne deta hai.",
+  a: "Clickable link banata hai. href batata hai ki click se kahan jaana hai.",
+  img: "Image dikhata hai. src uska address aur alt uska text description hota hai.",
+  p: "Text ka ek paragraph banata hai.",
+  div: "Elements ko ek general-purpose container mein group karta hai.",
+  span: "Text ya inline content ke chhote hisse ko group karta hai.",
+  strong: "Text ko strong importance deta hai. Browser aksar ise bold dikhata hai.",
+  em: "Text par emphasis deta hai. Browser aksar ise italic dikhata hai.",
+  ul: "Bullet wali list banata hai.",
+  ol: "Ordered list banata hai. Default mein list items numbered hote hain.",
+  li: "List ka ek item banata hai.",
+  form: "Inputs ko ek form mein group karta hai, jise submit kiya ja sakta hai.",
+  label: "Form control ka text label banata hai.",
+  input: "Data enter karne ya option select karne ke liye form control banata hai.",
+  button: "Clickable button banata hai.",
+  table: "Data ko rows aur columns mein dikhane ke liye table banata hai.",
+  tr: "Table ki ek row banata hai.",
+  th: "Table ka heading cell banata hai.",
+  td: "Table ka data cell banata hai.",
+  br: "Text mein line break daalta hai."
+};
+
+function explainHtmlLine(line) {
+  if (/^<!doctype\s+html\s*>/i.test(line)) return "Browser ko batata hai ki ye HTML document hai aur standards mode mein render hona chahiye.";
+  if (/^<!--/.test(line)) return "Ye HTML comment hai. Page ke visible content mein nahi dikhta.";
+  const closing = line.match(/^<\/([a-z][\w:-]*)\s*>/i);
+  if (closing) return closing[1].toLowerCase() + " element yahan close hota hai.";
+  const opening = line.match(/^<([a-z][\w:-]*)(?=[\s/>])/i);
+  if (opening) {
+    const name = opening[1].toLowerCase();
+    if (/^h[1-6]$/.test(name)) return "Level " + name[1] + " ki heading banata hai. h1 sabse high-level heading hai.";
+    if (Object.hasOwn(htmlTags, name)) return htmlTags[name];
+    return name + " element yahan shuru hota hai. Tag ke attributes uski settings ya extra info de sakte hain.";
+  }
+  return null;
+}
+
 function explain(code, language) {
-  const rules = [...languageRules[language], ...commonRules];
+  const rules = [...(Object.hasOwn(languageRules, language) ? languageRules[language] : []), ...commonRules];
+  let htmlBlock = null;
   return code.split(/\r?\n/).flatMap((source, index) => {
     const line = source.trim();
     if (!line) return [];
-    const match = rules.find(([pattern]) => pattern.test(line));
-    return [{ number: index + 1, source, explanation: match?.[1] ?? "Ye pattern pehchaan mein nahi aaya. Is line ko aas-paas ke code ke saath dekho.", matched: Boolean(match) }];
+    let explanation;
+    if (language === "html") {
+      if (htmlBlock === "comment") {
+        explanation = "Ye HTML comment ka hissa hai, page par nahi dikhta.";
+        if (line.includes("-->")) htmlBlock = null;
+      } else if (htmlBlock && !new RegExp("^</" + htmlBlock + "\\b", "i").test(line)) {
+        explanation = htmlBlock === "script" ? "Ye script ka content hai. HTML mode JavaScript ko line-by-line explain nahi karta." : "Ye style block ka CSS hai. HTML mode CSS rules ko line-by-line explain nahi karta.";
+        if (new RegExp("</" + htmlBlock + "\\b", "i").test(line)) htmlBlock = null;
+      } else {
+        htmlBlock = null;
+        explanation = explainHtmlLine(line);
+        if (line.startsWith("<!--") && !line.includes("-->")) htmlBlock = "comment";
+        const block = line.match(/^<(script|style)(?=[\s>])/i)?.[1]?.toLowerCase();
+        if (block && !new RegExp("</" + block + "\\b", "i").test(line)) htmlBlock = block;
+      }
+    } else {
+      explanation = rules.find(([pattern]) => pattern.test(line))?.[1];
+    }
+    return [{ number: index + 1, source, explanation: explanation ?? "Ye pattern pehchaan mein nahi aaya. Is line ko aas-paas ke code ke saath dekho.", matched: Boolean(explanation) }];
   });
 }
 
@@ -295,6 +399,7 @@ if (typeof document !== "undefined") {
     const code = get("code").value;
     if (!code.trim()) return finish("Enter some code first.");
     const language = get("language").value;
+    if (language !== "c" && language !== "python") return finish("This language is explanation-only.");
     const autoInput = !get("custom-input").checked;
     const input = autoInput
       ? (language === "c" ? sampleCInput(code, code.trim() === examples.c.trim() ? 5 : 12) : "")
