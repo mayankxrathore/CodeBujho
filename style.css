@@ -13,9 +13,9 @@ body{margin:0;background:var(--bg);color:var(--ink)}
 .eyebrow{margin:0 0 .8rem;color:var(--blue-dark);font-size:.73rem;font-weight:800;letter-spacing:.12em}
 .intro h1{margin:0;max-width:22ch;font-size:clamp(2.1rem,6vw,4.1rem);line-height:1.06;letter-spacing:-.06em}
 .intro-copy{margin:.9rem 0 0;color:var(--muted);line-height:1.55}
-.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"editor explanation" "runner explanation";align-items:start;gap:1rem}
+.workspace{counter-reset:workspace-step;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"editor explanation" "runner explanation";align-items:start;gap:1rem}
 .code-panel{grid-area:editor}.runner{grid-area:runner}.explanation{grid-area:explanation}
-.panel{min-width:0;border:1px solid var(--line);border-radius:1rem;background:var(--paper);box-shadow:0 4px 14px #1d2c4a0a}
+.panel{counter-increment:workspace-step;min-width:0;border:1px solid var(--line);border-radius:1rem;background:var(--paper);box-shadow:0 4px 14px #1d2c4a0a}
 .panel-head{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;min-height:64px;padding:.75rem 1rem;border-bottom:1px solid var(--line)}
 .step{display:grid;place-items:center;flex:0 0 2rem;aspect-ratio:1;border-radius:.6rem;background:var(--blue-soft);color:var(--blue-dark);font:700 .8rem ui-monospace,monospace}
 h2{margin:0;font-size:1.05rem;letter-spacing:-.02em}
@@ -66,3 +66,7 @@ footer{padding:1.1rem 0 1.8rem;line-height:1.5}
 .input-toggle input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--blue)}
 #custom-input-field{margin-top:.45rem}
 .sample-used{margin:.65rem 0 0;padding:.4rem .55rem;border-radius:.45rem;background:var(--blue-soft);color:var(--blue-dark);font-size:.82rem;overflow-wrap:anywhere}
+
+.step::before{content:counter(workspace-step,decimal-leading-zero)}
+.workspace:has(>.runner[hidden]){grid-template-areas:"editor explanation"}
+@media(max-width:760px){.workspace:has(>.runner[hidden]){grid-template-areas:"editor" "explanation"}}

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Run C and Python examples and get line-by-line explanations in Hinglish.">
+<meta name="description" content="Get line-by-line C and Python explanations in Hinglish.">
 <title>CodeBujho · Hinglish Coding Playground</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="app.js?v=3"></script>
 </head>
 <body>
@@ -19,11 +19,11 @@
   <section class="intro" aria-labelledby="page-title">
     <p class="eyebrow">C &amp; PYTHON PLAYGROUND</p>
     <h1 id="page-title">Write code.<br><span>See how it works.</span></h1>
-    <p class="intro-copy">Run C or Python and get a line-by-line explanation in Hinglish.</p>
+    <p class="intro-copy">Paste C or Python code and get a line-by-line explanation in Hinglish.</p>
   </section>
   <div class="workspace">
     <section class="panel code-panel" aria-labelledby="editor-title">
-      <div class="panel-head"><span class="step" aria-hidden="true">01</span><h2 id="editor-title"><label for="code">Code editor</label></h2></div>
+      <div class="panel-head"><span class="step" aria-hidden="true"></span><h2 id="editor-title"><label for="code">Code editor</label></h2></div>
       <div class="panel-body">
         <div class="toolbar">
           <select id="language" aria-label="Programming language"><option value="c">C</option><option value="python">Python</option></select>
@@ -34,8 +34,9 @@
         <div class="actions"><button id="explain" class="secondary">Explain code</button><span id="status" class="status" role="status"></span></div>
       </div>
     </section>
-    <section class="panel runner" aria-labelledby="runner-title">
-      <div class="panel-head"><span class="step" aria-hidden="true">02</span><h2 id="runner-title">Program output</h2></div>
+    <!-- To re-enable the runner, remove hidden from the section below. -->
+    <section class="panel runner" aria-labelledby="runner-title" hidden>
+      <div class="panel-head"><span class="step" aria-hidden="true"></span><h2 id="runner-title">Program output</h2></div>
       <div class="panel-body">
         <p id="input-mode" class="input-mode">Sample inputs are automatic. Just run your code.</p>
         <label class="input-toggle"><input id="custom-input" type="checkbox" aria-controls="custom-input-field"> Use custom input</label>
@@ -50,11 +51,11 @@
       </div>
     </section>
     <section class="panel explanation" aria-labelledby="explanation-title">
-      <div class="panel-head"><span class="step" aria-hidden="true">03</span><h2 id="explanation-title" tabindex="-1">Line-by-line explanation</h2><button id="copy" disabled>Copy</button></div>
+      <div class="panel-head"><span class="step" aria-hidden="true"></span><h2 id="explanation-title" tabindex="-1">Line-by-line explanation</h2><button id="copy" disabled>Copy</button></div>
       <div id="result" class="panel-body"><div class="empty"><span aria-hidden="true">{ }</span><p>Select Explain code to see the explanation here.</p></div></div>
     </section>
   </div>
-  <footer>Explanations work offline. Running code requires an internet connection.</footer>
+  <footer>Explanations use built-in code patterns and work offline.</footer>
 </main>
 </body>
 </html>
