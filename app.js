@@ -278,14 +278,22 @@ if (typeof document !== "undefined") {
     status.textContent = "Explanation ready.";
   }
 
+  // Keep in-progress edits separate while switching between languages.
+  const drafts = new Map();
+  function showCode(value) {
+    code.value = value;
+    code.scrollTop = 0;
+    code.scrollLeft = 0;
+    resetResult();
+    if (value.trim()) render();
+  }
   byId("example").addEventListener("click", () => {
-    code.value = examples[language.value];
-    syncNumbers();
-    render();
+    drafts.delete(language.value);
+    showCode(examples[language.value] ?? "");
   });
   byId("clear").addEventListener("click", () => {
-    code.value = "";
-    resetResult();
+    drafts.delete(language.value);
+    showCode("");
     code.focus();
   });
   byId("explain").addEventListener("click", () => {
@@ -294,9 +302,17 @@ if (typeof document !== "undefined") {
       byId("explanation-title").focus();
     }
   });
-  code.addEventListener("input", resetResult);
+  code.addEventListener("input", () => {
+    const current = language.value;
+    if (code.value.trim() && code.value !== examples[current]) drafts.set(current, code.value);
+    else drafts.delete(current);
+    resetResult();
+  });
   code.addEventListener("scroll", () => { numbers.scrollTop = code.scrollTop; });
-  language.addEventListener("change", resetResult);
+  language.addEventListener("change", () => {
+    const current = language.value;
+    showCode(drafts.get(current) ?? examples[current] ?? "");
+  });
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(copyText);
@@ -305,9 +321,7 @@ if (typeof document !== "undefined") {
       status.textContent = "Select and copy the text manually.";
     }
   });
-  code.value = examples.c;
-  syncNumbers();
-  render();
+  showCode(examples[language.value] ?? "");
 }
 
 // The worker keeps long-running snippets off the editor's UI thread.

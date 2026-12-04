@@ -4,8 +4,8 @@ A small browser-based explainer for learning C, C++, Java, Python, and HTML. The
 
 ## Use it
 
-1. Choose a language, then paste your code or select **Load example**. All five languages include a starter example.
-2. Select **Explain code** to see what each line does. **Copy** copies the explanation.
+1. Choose a language. Its starter example and explanation load automatically. If you edited that language’s code earlier in the same tab, your draft is restored. Select **Load example** to reset to the starter code.
+2. Paste or edit code and select **Explain code** to refresh the explanation. Select **Copy** to copy it.
 
 The explanations use built-in patterns and work offline. The live demo explains code without executing it or previewing HTML. The earlier C and Python runner is still in the repository.
 
