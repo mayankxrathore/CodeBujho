@@ -6,9 +6,9 @@ A small browser playground for learning C and Python. The interface is in Englis
 
 1. Choose C or Python, then paste your code or select **Load example**.
 2. Select **Explain code** to see what each line does. **Copy** copies the explanation.
-3. Enter the program input and select **Run code**. For Python, put each input on a separate line. Select **Stop** to cancel a run.
+3. Select **Run code**. The runner supplies sample values automatically for common C `scanf` formats and Python `input()` calls, and shows the sample values separately from your output. Turn on **Use custom input** to enter your own values, one per line, or to run programs that need a specific input format or more values. Select **Stop** to cancel a run.
 
-Try the C example with `5` for `Odd` or `8` for `Even`. The Python factorial example returns `120` for `5`.
+The C example runs with a sample `5` and prints `Odd`. To try `Even`, turn on custom input and enter `8`. The Python factorial example uses a sample `5` and prints `120`.
 
 The explanations work offline. Running code requires an internet connection to load Pyodide or JSCPP. The C runner supports a subset of standard C, and Python packages are not installed automatically.
 
