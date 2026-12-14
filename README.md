@@ -1,31 +1,21 @@
-# CodeBujho
+<h1 align="center">CodeBujho</h1>
+<p align="center">Read code. Understand it in Hinglish.</p>
+<p align="center"><a href="https://mayankxrathore.github.io/CodeBujho/"><strong>Try the live demo →</strong></a></p>
 
-**[Try the live demo →](https://mayankxrathore.github.io/CodeBujho/)**
+![CodeBujho showing a C program next to its line-by-line Hinglish explanation](docs/codebujho-preview.jpg)
 
-CodeBujho is a browser-based tool that explains code line by line in Hinglish. Pick a starter example or paste your own code to see what each line does.
+CodeBujho explains what each line does in **C, C++, Java, Python, and HTML**. It’s for beginners who want to understand a snippet without getting stuck on technical terms.
 
-**Supported languages:** C, C++, Java, Python, and HTML.
+### What you can do
 
-## How to use it
+- **Start with an example.** Pick a language and an example loads with its explanation.
+- **Try your own code.** Edit the example or clear the editor and paste a snippet. Your edits stay when you switch languages in the same tab.
+- **Read at your own pace.** The editor is in English and the explanations are in Hinglish.
 
-1. Pick a language. Its starter code and explanation load automatically.
-2. Edit the example or choose **Write your own code** to start with a blank editor.
-3. Select **Explain code** to see the breakdown, then **Copy** if you want to save it in your notes.
+The demo explains code using built-in patterns. It doesn’t execute programs or preview HTML.
 
-Your edits are kept when you switch languages in the same tab. Use **Load example** to reset a language to its starter code.
+### Run locally
 
-The interface is in English, and explanations use built-in patterns. The live demo does not run programs or render pasted HTML.
+Open `index.html` in a browser, or run `python -m http.server 8000` from the project folder and visit [localhost:8000](http://localhost:8000). No build step needed.
 
-## Run locally
-
-Run this from the repository root:
-
-```sh
-python -m http.server 8000
-```
-
-Open [localhost:8000](http://localhost:8000). On Windows, use `py -m http.server 8000` if needed.
-
-No build step is required. GitHub Pages can serve the project directly from the repository root.
-
-Created by **Mayank Rathore**.
+Built by [Mayank Rathore](https://github.com/mayankxrathore).
